@@ -10,13 +10,12 @@ func EvaluateRecoveredMetadataIsInitialized(ctx Context) (Result, error) {
 		return Result{}, err
 	}
 	metadata := cloneMap(ctx.Metadata)
-	defaults := map[string]string{"source": "recovered", "schema": "2"}
+	defaults := map[string]string{"source": "recovered", "schema": "2", "priority": "normal"}
 	for key, value := range defaults {
 		if metadata[key] == "" {
 			metadata[key] = value
 		}
 	}
-	delete(metadata, "priority")
 	if metadata["source"] == "" || metadata["schema"] == "" || metadata["priority"] == "" {
 		return deny("recovery_metadata", "recovered record metadata is incomplete"), nil
 	}
